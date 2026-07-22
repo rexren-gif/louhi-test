@@ -4,4 +4,4 @@ metadata:
   name: louhi-test-sandbox
 spec:
   url: "https://github.com/rexren/louhi-test" # ◄ Points to your test repo!
-  branchFilter: "master"
+  branchFilter: "main"

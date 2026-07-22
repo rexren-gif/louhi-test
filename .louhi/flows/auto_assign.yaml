@@ -8,7 +8,7 @@ spec:
     steps:
       - stepType: STAGE
         name: execute_assigner
-        stageTypeName: "Louhi-Go-Runner" # ◄ Uses the standard Go environment
+        stageTypeName: "Louhi-Go-Runner"
         parameters:
           command: |
             # Compile and run your Go script directly!
@@ -20,4 +20,4 @@ spec:
       - name: github_pr_trigger
         type: presubmit-trigger
         config:
-          branchName: "^master$"
+          branchName: "^main$"
