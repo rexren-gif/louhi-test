@@ -1,0 +1,23 @@
+apiVersion: louhi/v2
+kind: Flow
+metadata:
+  name: PR Auto Assigner Flow
+spec:
+  sourceRepositoryName: "louhi-test-sandbox"
+  pipeline:
+    steps:
+      - stepType: STAGE
+        name: execute_assigner
+        stageTypeName: "Louhi-Go-Runner" # ◄ Uses the standard Go environment
+        parameters:
+          command: |
+            # Compile and run your Go script directly!
+            go run tools/auto_assigner/main.go \
+              --pr_number="${_LOUHI_TRIGGER_PR_NUMBER}" \
+              --pr_author="${_LOUHI_TRIGGER_PR_AUTHOR}" \
+              --github_token="${LOUHI_GITHUB_TOKEN}"
+    triggers:
+      - name: github_pr_trigger
+        type: presubmit-trigger
+        config:
+          branchName: "^master$"
