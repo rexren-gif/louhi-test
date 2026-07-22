@@ -3,5 +3,5 @@ kind: Repository
 metadata:
   name: louhi-test-sandbox
 spec:
-  url: "https://github.com/rexren/louhi-test" # ◄ Points to your test repo!
+  url: "https://github.com/rexren-gif/louhi-test" # Points to test repo!
   branchFilter: "main"
